@@ -38,10 +38,11 @@
   --maxw:1200px;
 }
 *{box-sizing:border-box;}
-html{scroll-behavior:smooth;}
+html{scroll-behavior:smooth;overflow-x:hidden;}
 body{
   margin:0;
   background:var(--white);
+  overflow-x:hidden;
   color:var(--ink);
   font-family:"IBM Plex Sans","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
   font-size:15px;
@@ -100,7 +101,7 @@ ul{margin:0;padding:0;list-style:none;}
   font-size:14px;font-weight:500;color:var(--ink);padding:6px 0;position:relative;
 }
 .nav a:hover{color:var(--blue);}
-.header-cta{display:none;}
+.btn.header-cta{display:none;}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;padding:0 22px;
@@ -117,89 +118,96 @@ ul{margin:0;padding:0;list-style:none;}
 .hero{
   position:relative;
   border-bottom:1px solid var(--line-soft);
-  background:var(--paper);
+  background:var(--navy) url('assets/hero-wash.jpg') center/cover no-repeat;
   overflow:hidden;
 }
-.hero-grid{display:grid;grid-template-columns:1fr;}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(11,58,92,.93) 0%,rgba(11,58,92,.78) 46%,rgba(11,58,92,.40) 100%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1fr;position:relative;}
 .hero-copy{
-  padding:48px 24px 8px;
+  padding:56px 24px 44px;
   position:relative;
 }
 .hero-kicker{
-  font-size:12px;letter-spacing:.06em;color:var(--blue);
+  font-size:12px;letter-spacing:.06em;color:#9CCBE6;
   font-weight:500;margin-bottom:18px;
   display:flex;align-items:center;gap:8px;
 }
 .hero-kicker::before{
-  content:"";width:22px;height:1px;background:var(--blue-mid);display:block;
+  content:"";width:22px;height:1px;background:#9CCBE6;display:block;
 }
 .hero h1{
   font-size:32px;
   font-weight:600;
-  color:var(--navy);
+  color:#fff;
   max-width:19em;
   line-height:1.12;
 }
 .hero-sub{
   margin-top:18px;
-  font-size:15px;color:var(--muted-strong);max-width:38em;
+  font-size:15px;color:#DCEAF4;max-width:38em;
 }
 .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:30px;}
-.hero-media{
-  position:relative;
-  height:280px;
-  margin-top:32px;
-  overflow:hidden;
-  border-top:1px solid var(--line);
-}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:center;}
-.hero-media::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(245,248,251,.55) 0%,rgba(245,248,251,0) 45%);
-  pointer-events:none;
+.hero .btn-primary{background:var(--blue);}
+.hero .btn-primary:hover{background:var(--blue-mid);}
+.hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.55);}
+.hero .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08);}
+.hero-media{display:none;}
+@media (max-width:760px){
+  .hero::before{
+    background:linear-gradient(180deg,rgba(11,58,92,.90) 0%,rgba(11,58,92,.74) 58%,rgba(11,58,92,.84) 100%);
+  }
 }
 
 /* ---------- spec strip ---------- */
 .specs{
-  border-bottom:1px solid var(--line-soft);
-  background:var(--white);
+  position:relative;
+  background:var(--navy) url('assets/hero-wash.jpg') center/cover no-repeat;
+}
+.specs::before{
+  content:"";position:absolute;inset:0;
+  background:rgba(11,58,92,.84);
+  pointer-events:none;
 }
 .specs-grid{
+  position:relative;
   display:grid;grid-template-columns:1fr;
-  max-width:var(--maxw);margin:0 auto;
+  max-width:var(--maxw);margin:0 auto;padding:0;
 }
 .spec{
-  padding:20px 24px;
-  border-top:1px solid var(--line-soft);
-  display:flex;flex-direction:column;gap:4px;
+  padding:22px 24px;
+  border-top:1px solid rgba(255,255,255,.12);
+  display:flex;flex-direction:column;gap:5px;
 }
 .spec:first-child{border-top:none;}
-.spec-k{font-size:12px;color:var(--muted);letter-spacing:.04em;}
+.spec-k{font-size:12.5px;color:rgba(255,255,255,.6);letter-spacing:.05em;}
 .spec-v{
   font-family:"Space Grotesk",sans-serif;
-  font-size:17px;font-weight:600;color:var(--navy);line-height:1.3;
+  font-size:19px;font-weight:700;color:#fff;line-height:1.25;
   font-variant-numeric:tabular-nums;
 }
-.spec-note{font-size:11.5px;color:var(--muted);line-height:1.3;}
+.spec-note{font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.3;}
 .spec-link{
-  display:inline-block;color:var(--navy);text-decoration:none;
-  border-bottom:1px solid var(--line);
-  transition:color .18s ease,border-color .18s ease;
+  display:inline-block;color:#fff;text-decoration:none;
+  transition:color .18s ease;
 }
-.spec-link:hover{color:var(--blue);border-color:var(--blue-mid);}
+.spec-link:hover{color:#DCEAF4;}
 .spec-link:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px;}
 
 /* ---------- section shell ---------- */
-.section{padding:56px 0;}
+.section{padding:48px 0;}
 .section.alt{background:var(--paper);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);}
-.sec-head{max-width:var(--maxw);margin:0 auto 32px;padding:0 24px;}
+.sec-head{max-width:var(--maxw);margin:0 auto 24px;padding:0 24px;}
 .sec-title{
-  font-size:24px;color:var(--navy);font-weight:600;
+  font-size:24px;color:var(--navy);font-weight:700;
 }
-.sec-desc{margin-top:10px;font-size:14.5px;color:var(--muted-strong);max-width:38em;}
+.sec-desc{margin-top:10px;font-size:14.5px;color:var(--muted-strong);max-width:none;}
 .sec-note{
   margin-top:14px;font-size:12px;color:var(--muted);
-  border-left:2px solid var(--blue-soft);padding-left:10px;max-width:44em;
+  border-left:2px solid var(--blue-soft);padding-left:10px;
 }
 
 /* ---------- product table ---------- */
@@ -252,10 +260,11 @@ ul{margin:0;padding:0;list-style:none;}
 .prod-track::-webkit-scrollbar{display:none;}
 .prod-card{
   flex:0 0 100%;scroll-snap-align:start;
-  border:1px solid var(--line);border-radius:2px;
+  border:1px solid var(--line);border-radius:14px;
   background:#fff;
   padding:26px 28px 24px;
   display:flex;flex-direction:column;
+  box-shadow:0 1px 2px rgba(20,45,72,.05),0 12px 28px rgba(20,45,72,.07);
 }
 .prod-head{
   display:flex;justify-content:space-between;align-items:flex-start;
@@ -263,7 +272,7 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .prod-title h3{
   font-family:"Space Grotesk",sans-serif;
-  font-size:18px;font-weight:600;color:var(--navy);letter-spacing:-.01em;
+  font-size:21px;font-weight:700;color:var(--navy);letter-spacing:-.01em;
 }
 .prod-tag{margin-top:4px;font-size:12.5px;color:var(--muted-strong);}
 .prod-dose{
@@ -290,11 +299,23 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .benefit-list{list-style:none;padding:0;margin:0;}
 .benefit-list li{
+  position:relative;padding-left:16px;
   font-size:13px;line-height:1.72;color:var(--muted-strong);
   margin-bottom:14px;
 }
+.benefit-list li::before{
+  content:"✓";position:absolute;left:0;top:1px;
+  font-size:12px;font-weight:700;line-height:1.72;color:var(--blue-mid);
+}
 .benefit-list li:last-child{margin-bottom:0;}
 .benefit-list strong{color:var(--navy);font-weight:600;}
+.hl{color:var(--blue);font-weight:700;}
+.stain-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.stain-tag{
+  display:inline-block;background:#EEF3F8;color:var(--navy);
+  font-size:12px;line-height:1.4;border-radius:6px;padding:4px 10px;
+}
+.sec-desc strong{color:var(--navy);font-weight:600;}
 .prod-spec{
   margin-top:20px;padding-top:18px;
   border-top:1px solid var(--line-soft);
@@ -320,7 +341,7 @@ ul{margin:0;padding:0;list-style:none;}
 .grade-table tr:last-child td{border-bottom:0;}
 .prod-bar{
   display:flex;align-items:center;justify-content:space-between;
-  gap:16px 20px;flex-wrap:wrap;margin-top:18px;
+  gap:16px 20px;flex-wrap:wrap;margin:0 0 18px;
 }
 .prod-dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .prod-tab{
@@ -384,13 +405,12 @@ ul{margin:0;padding:0;list-style:none;}
 }
 
 /* ---------- applications ---------- */
-.app-list{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;gap:0;}
+.app-list{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;gap:18px;grid-template-columns:1fr;}
 .app{
-  border-top:1px solid var(--line);
-  padding:22px 0;
-  display:grid;grid-template-columns:1fr;gap:6px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:24px;display:flex;flex-direction:column;gap:10px;
+  box-shadow:0 1px 2px rgba(20,45,72,.05),0 10px 24px rgba(20,45,72,.05);
 }
-.app:last-child{border-bottom:1px solid var(--line);}
 .app-index{
   display:flex;align-items:center;gap:8px;
   font-family:"Space Grotesk",sans-serif;
@@ -401,7 +421,7 @@ ul{margin:0;padding:0;list-style:none;}
 .app h3{font-size:16px;color:var(--navy);font-weight:600;}
 .app p{font-size:14px;line-height:1.7;color:var(--muted-strong);max-width:44em;}
 .app-grades{
-  margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;
   font-size:11.5px;color:var(--muted);
 }
 .grade{
@@ -419,21 +439,28 @@ ul{margin:0;padding:0;list-style:none;}
 .video-figure video{
   display:block;width:100%;height:auto;aspect-ratio:16/9;
   background:var(--navy);
-  border:1px solid var(--line);border-radius:2px;
+  border:1px solid var(--line);border-radius:12px;
 }
 
 /* ---------- company figure ---------- */
 .sec-tagline{font-size:16px;line-height:1.55;color:var(--blue-mid);font-weight:500;margin:0;}
+#company{padding:52px 0;}
 .company-grid{
-  max-width:var(--maxw);margin:0 auto 34px;padding:0 24px;
-  display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
+  max-width:var(--maxw);margin:0 auto 20px;padding:0 24px;
+  display:grid;grid-template-columns:1fr;gap:22px;align-items:start;
 }
 .company-copy{display:flex;flex-direction:column;gap:16px;min-width:0;}
 .company-copy .sec-desc{font-size:15.5px;line-height:1.68;}
+.company-copy .sec-title{font-size:24px;}
+.company-points{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px;}
+.company-points li{position:relative;padding-left:18px;font-size:15.5px;line-height:1.68;color:var(--muted-strong);}
+.company-points li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--blue-mid);}
+.company-points strong{color:var(--navy);font-weight:600;}
 .company-figure{margin:0;}
 .slider{
   position:relative;overflow:hidden;
   border:1px solid var(--line);background:#0B3A5C;
+  border-radius:12px;
 }
 .slider-track{
   display:flex;
@@ -472,16 +499,16 @@ ul{margin:0;padding:0;list-style:none;}
   display:flex;align-items:center;gap:10px;flex:0 0 auto;
   font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;
 }
-.slider-dots{display:flex;gap:2px;}
+.slider-dots{display:flex;gap:5px;}
 .dot{
   width:18px;height:18px;padding:0;border:0;background:none;cursor:pointer;
   display:flex;align-items:center;justify-content:center;
 }
 .dot span{
-  display:block;width:7px;height:7px;border-radius:50%;
+  display:block;width:8px;height:8px;border-radius:50%;
   background:#B7CBD9;transition:background .15s ease,transform .15s ease;
 }
-.dot.active span{background:var(--blue-mid);transform:scale(1.15);}
+.dot.active span{background:var(--navy);transform:scale(1.1);}
 .dot:focus-visible{outline:2px solid var(--blue-mid);outline-offset:2px;}
 @media (prefers-reduced-motion: reduce){
   .slider-track{transition:none;}
@@ -497,6 +524,7 @@ ul{margin:0;padding:0;list-style:none;}
 .tech-figure img{
   width:100%;height:260px;object-fit:cover;
   border:1px solid var(--line);
+  border-radius:12px;
 }
 .tech-figure figcaption{
   font-size:11.5px;color:var(--muted);margin-top:8px;
@@ -522,6 +550,7 @@ ul{margin:0;padding:0;list-style:none;}
 .blend-wrap{
   max-width:var(--maxw);margin:0 auto;padding:20px;
   background:#F4F8FC;border:1px solid #E3EBF3;
+  border-radius:16px;
 }
 .blend-grid{
   display:grid;grid-template-columns:1fr;gap:16px;
@@ -530,6 +559,7 @@ ul{margin:0;padding:0;list-style:none;}
   --tier:#94AFC6;
   background:#fff;border:1px solid #E1E9F1;
   box-shadow:0 1px 2px rgba(20,45,72,.05),0 10px 24px rgba(20,45,72,.05);
+  border-radius:14px;overflow:hidden;
   padding:0 24px 20px;
   display:flex;flex-direction:column;
 }
@@ -610,6 +640,7 @@ ul{margin:0;padding:0;list-style:none;}
 .lab-slide img{
   display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
   border:1px solid var(--line);background:#fff;
+  border-radius:12px;
 }
 /* portrait photos: keep the whole frame instead of cropping 40% off each side */
 .lab-slide.is-portrait img{
@@ -639,6 +670,11 @@ ul{margin:0;padding:0;list-style:none;}
 @media(max-width:760px){
   .lab-track{gap:8px;}
   .lab-slide{flex:0 0 100%;}
+  .slider-bar{flex-direction:column;align-items:flex-start;gap:8px;}
+  .slider-meta{gap:12px;}
+  .section{padding:40px 0;}
+  .sec-head{margin-bottom:20px;}
+  .contact{padding:40px 0;}
 }
 #quality{padding-bottom:40px;}
 .to-top{
@@ -671,58 +707,58 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .cert{
   font-size:11.5px;letter-spacing:.03em;color:var(--blue);
-  border:1px dashed var(--line);border-radius:2px;
-  padding:6px 10px;
+  background:var(--blue-soft);border:0;border-radius:8px;
+  padding:7px 12px;
   font-variant-numeric:tabular-nums;
 }
 
 /* ---------- contact ---------- */
 .contact{
-  background:var(--navy);color:#fff;
-  padding:56px 0;
+  background:var(--paper);color:var(--ink);
+  padding:48px 0;
 }
 .contact .wrap{display:grid;grid-template-columns:1fr;gap:36px;}
-.contact h2{font-size:24px;color:#fff;}
+.contact h2{font-size:24px;color:var(--navy);}
 .contact-lead{
-  margin-top:12px;font-size:14px;color:#C7DBE9;max-width:30em;
+  margin-top:12px;font-size:14px;color:var(--muted-strong);max-width:30em;
 }
 .contact-detail{
   margin-top:28px;display:grid;gap:0;
-  border-top:1px solid rgba(255,255,255,.16);
+  border-top:1px solid var(--line-soft);
 }
 .cd-row{
   display:grid;grid-template-columns:96px 1fr;gap:12px;
-  padding:12px 0;border-bottom:1px solid rgba(255,255,255,.12);
+  padding:12px 0;border-bottom:1px solid var(--line-soft);
   font-size:13px;
 }
-.cd-row dt{color:#9CB9CB;font-size:12px;}
-.cd-row dd{margin:0;color:#EAF3F8;}
+.cd-row dt{color:var(--muted);font-size:12px;}
+.cd-row dd{margin:0;color:var(--ink);}
 .form{display:grid;gap:14px;}
 .field{display:grid;gap:6px;}
-.field label{font-size:12px;color:#9CB9CB;}
+.field label{font-size:12px;color:var(--muted);}
 .field input,.field select,.field textarea{
   width:100%;
   font-family:"IBM Plex Sans",sans-serif;
   font-size:16px;
   padding:11px 12px;
-  color:#fff;
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.22);
-  border-radius:2px;
+  color:var(--ink);
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:6px;
   outline:none;
 }
-.field input::placeholder,.field textarea::placeholder{color:#8FA9BA;font-size:14px;}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);font-size:14px;}
 .field input:focus,.field select:focus,.field textarea:focus{
-  border-color:var(--blue-mid);background:rgba(255,255,255,.1);
+  border-color:var(--blue-mid);background:#F7FAFC;
 }
 .field select option{color:var(--ink);}
 .field textarea{resize:vertical;min-height:96px;}
 .form-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:4px;}
-.form-hint{font-size:11.5px;color:#9CB9CB;}
+.form-hint{font-size:11.5px;color:var(--muted);}
 .honeypot{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
 .form-msg{
-  display:none;font-size:13px;color:#DFF0F8;
-  background:rgba(42,127,188,.28);
+  display:none;font-size:13px;color:var(--navy);
+  background:var(--blue-soft);
   border-left:2px solid var(--blue-mid);
   padding:10px 14px;
 }
@@ -736,7 +772,7 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .footer-brand{color:#fff;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;}
 .footer-note{margin-top:8px;max-width:24em;line-height:1.7;}
-.footer-links{display:flex;flex-wrap:wrap;gap:8px 20px;}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
 .footer-links a:hover{color:#fff;}
 .footer-bottom{
   max-width:var(--maxw);margin:28px auto 0;padding:16px 24px 0;
@@ -755,35 +791,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .hero-copy{padding:72px 24px 56px;}
   .hero h1{font-size:38px;}
   .hero-sub{font-size:16px;}
-  .specs-grid{grid-template-columns:repeat(4,1fr);}
-  .spec{border-top:none;border-left:1px solid var(--line-soft);}
+  .specs-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .spec{border-top:none;border-left:1px solid rgba(255,255,255,.15);}
   .spec:first-child{border-left:none;}
-  .section{padding:80px 0;}
+  .section{padding:52px 0;}
   .sec-title{font-size:28px;}
-  .app{
-    grid-template-columns:64px 220px 1fr;gap:24px;align-items:baseline;
-    padding:20px 0;
-  }
-  .app-index{padding-top:2px;}
+  .app-list{grid-template-columns:repeat(2,1fr);}
+  .app{padding:24px;}
   .quality-grid{grid-template-columns:repeat(3,1fr);}
   .contact .wrap{grid-template-columns:1fr 1fr;gap:64px;}
   .footer-grid{grid-template-columns:1.4fr 1fr 1fr;}
 }
 @media (min-width:1024px){
   .nav{display:flex;gap:26px;align-items:center;}
-  .header-cta{display:inline-flex;padding:0 24px;}
+  .btn.header-cta{display:inline-flex;padding:0 24px;}
   .hero{border-bottom:none;}
-  .hero-grid{grid-template-columns:1.06fr .94fr;align-items:stretch;max-width:var(--maxw);margin:0 auto;}
-  .hero-copy{padding:88px 36px 72px 24px;display:flex;flex-direction:column;justify-content:center;}
+  .hero-grid{max-width:var(--maxw);margin:0 auto;}
+  .hero-copy{padding:72px 24px 60px;display:flex;flex-direction:column;justify-content:center;max-width:660px;}
   .hero h1{font-size:40px;}
-  .hero-media{height:auto;min-height:520px;margin-top:0;border-top:none;border-left:1px solid var(--line);}
-  .hero-media::after{background:linear-gradient(90deg,rgba(245,248,251,.5) 0%,rgba(245,248,251,0) 18%);}
-  .company-grid{grid-template-columns:1fr 1.15fr;gap:48px;}
+  .hero-media{display:none;}
+  .company-grid{grid-template-columns:1.1fr 0.9fr;gap:32px;}
+  .company-figure .slide img{height:400px;aspect-ratio:auto;}
   .tech-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start;}
   .tech-figure{order:1;}
   .tech-figure img{height:420px;}
-  .steps{order:1;}
-  .app{grid-template-columns:80px 240px 1fr;}
+  .steps{order:1;grid-template-columns:1fr;}
   .contact{padding:80px 0;}
 }
 @media (prefers-reduced-motion:reduce){
@@ -844,29 +876,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       </div>
       <div class="spec">
         <span class="spec-k">Declared activity</span>
-        <span class="spec-v mono-num">Up to 400,000 U/mL · 300,000 U/g</span>
+        <span class="spec-v mono-num">Up to 400,000 U/mL</span>
+        <span class="spec-note">300,000 U/g</span>
       </div>
       <div class="spec">
-        <span class="spec-k">pH</span>
+        <span class="spec-k">pH Range</span>
         <span class="spec-v mono-num">4.7 – 10.0</span>
-        <span class="spec-note">10% solution, 25 °C</span>
-      </div>
-      <div class="spec">
-        <span class="spec-k">Delivery forms</span>
-        <span class="spec-v">Liquid drums / granule bags</span>
+        <span class="spec-note">10% sol, 25 °C</span>
       </div>
     </div>
   </section>
 
   <!-- ===== Company ===== -->
-  <section class="section alt" id="company">
-    <div class="sec-head">
-      <h2 class="sec-title">Dongjiao Biotechnology Co., Ltd.</h2>
-    </div>
+  <section class="section" id="company">
     <div class="company-grid">
       <div class="company-copy">
-        <p class="sec-desc">Located in Yichang Industrial Park, Dongjiao Biotech operates a standardized, modern manufacturing base equipped with fully integrated fermentation lines and cleanroom production facilities, ensuring robust capacity and reliable mass production. From R&amp;D discovery to commercial-scale production, and from stringent quality control to dependable supply, we build high-reliability enzyme portfolios that deliver long-term value for global partners.</p>
-        <p class="sec-desc">Focusing on core enzymes including proteases, lipases, amylases and cellulases, we supply the detergent industry with high-performance enzymatic solutions. At Dongjiao Biotech, we drive efficiency in production, foster sustainability in partnerships, and work with you to shape the future of biomanufacturing.</p>
+        <h2 class="sec-title">Dongjiao Biotechnology Co., Ltd.</h2>
+        <p class="sec-desc">Based in Yichang Industrial Park, our standardized manufacturing base runs fully integrated fermentation lines and cleanroom facilities, covering R&amp;D through commercial-scale production, stringent quality control and dependable supply — ensuring robust capacity and reliable mass production for global partners.</p>
+        <ul class="company-points">
+          <li><strong>Enzyme portfolio:</strong> We focus on core enzymes — proteases, lipases, amylases, cellulases and mannanase — supplying the detergent industry with high-performance enzymatic solutions.</li>
+          <li><strong>Reliable partnership:</strong> We drive production efficiency and work closely with partners to deliver dependable, long-term supply.</li>
+        </ul>
+        <p class="sec-desc"><strong>Tailored to your market's wash conditions</strong> — from single enzymes to custom multi-enzyme blends. Backed by in-house production, rigorous quality control and dependable supply.</p>
       </div>
       <figure class="company-figure">
         <div class="slider" id="plantSlider" role="group" aria-roledescription="carousel" aria-label="Manufacturing facilities">
@@ -895,37 +926,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
         </div>
       </figure>
     </div>
-    <div class="app-list">
-      <div class="app">
-        <div class="app-index">01</div>
-        <h3>Integrated manufacturing</h3>
-        <p>From R&amp;D discovery to commercial-scale production, ensuring robust capacity and dependable global supply.</p>
-      </div>
-      <div class="app">
-        <div class="app-index">02</div>
-        <h3>Stringent quality control</h3>
-        <p>Comprehensive quality systems guarantee high-reliability enzyme portfolios.</p>
-      </div>
-      <div class="app">
-        <div class="app-index">03</div>
-        <h3>Core detergent enzymes</h3>
-        <p>Specialising in proteases, lipases, amylases, mannanases and cellulases.</p>
-      </div>
-      <div class="app">
-        <div class="app-index">04</div>
-        <h3>Synergistic solutions</h3>
-        <p>Expertly formulated multi-enzyme blends — dual, triple and five-enzyme systems — delivering superior detergent performance.</p>
-      </div>
-      <div class="app">
-        <div class="app-index">05</div>
-        <h3>Detergent focus</h3>
-        <p>Delivering high-performance enzymatic solutions for the detergent sector.</p>
-      </div>
-    </div>
   </section>
 
   <!-- ===== Company video ===== -->
-  <section class="section" id="company-video">
+  <section class="section alt" id="company-video">
     <div class="sec-head">
       <h2 class="sec-title">Inside the manufacturing base</h2>
       <p class="sec-desc">Follow the full production flow at our Yichang plant — from fermentation and filtration through drying, blending and finished-product packaging.</p>
@@ -942,9 +946,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   <section class="section" id="products">
     <div class="sec-head">
       <h2 class="sec-title">Product portfolio</h2>
-      <p class="sec-desc">Each enzyme targets one soil class. Blended together in one system, they cover the mixed stains a real wash load carries — without the pH and temperature conflicts that come from combining incompatible activities.</p>
+      <p class="sec-desc">Every enzyme is engineered for a specific soil class. Blended together, they cover the mixed stains a real wash load carries — <strong>without the pH and temperature conflicts that come from combining incompatible activities.</strong></p>
     </div>
     <div class="prod-carousel">
+      <div class="prod-bar">
+        <div class="prod-dots" id="prodDots"></div>
+        <div class="prod-arrows">
+          <button type="button" class="prod-arrow" id="prodPrev" aria-label="Previous product">&#8592;</button>
+          <button type="button" class="prod-arrow" id="prodNext" aria-label="Next product">&#8594;</button>
+        </div>
+      </div>
       <div class="prod-track" id="prodTrack">
         <article class="prod-card">
           <div class="prod-head">
@@ -957,11 +968,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="prod-body">
             <div class="prod-col">
               <h4>Target stains</h4>
-              <p class="plain-list">Blood · dairy residues · egg stains · meat gravies &amp; broth · fermented soybean sauces · perspiration proteins &amp; keratin dead-skin deposits</p>
+              <p class="stain-tags"><span class="stain-tag">Blood</span><span class="stain-tag">dairy residues</span><span class="stain-tag">egg stains</span><span class="stain-tag">meat gravies &amp; broth</span><span class="stain-tag">fermented soybean sauces</span><span class="stain-tag">perspiration proteins &amp; keratin dead-skin deposits</span></p>
               <h4>Applications</h4>
               <p class="plain-list">Concentrated liquid detergents, detergent powders, laundry pods, color-safe bleaches, pre-wash spotters</p>
               <h4>Washing data</h4>
-              <p class="plain-list">On standard protein-soiled cloth JB02 at 30 °C, the detergency index improves 18% versus a commercially available protease — 6.5% at 15 °C and 9.8% at 20 °C. Granules stored 14 days at 37 °C / 75% RH retain about 87% of initial enzyme activity, against about 69% for the commercial reference.</p>
+              <p class="plain-list">On standard protein-soiled cloth JB02 at 30 °C, the detergency index improves <strong class="hl">18%</strong> versus a commercially available protease — 6.5% at 15 °C and 9.8% at 20 °C. Granules stored 14 days at 37 °C / 75% RH retain about <strong class="hl">87%</strong> of initial enzyme activity, against about 69% for the commercial reference.</p>
             </div>
             <div class="prod-col">
               <h4>Key benefits</h4>
@@ -1026,7 +1037,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="prod-body">
             <div class="prod-col">
               <h4>Target stains</h4>
-              <p class="plain-list">Edible vegetable oils (peanut / rapeseed / soybean) · animal fats &amp; frying greases · human sebum (collar &amp; cuff grime) · lipstick and oily cosmetic residues</p>
+              <p class="stain-tags"><span class="stain-tag">Edible vegetable oils (peanut / rapeseed / soybean)</span><span class="stain-tag">animal fats &amp; frying greases</span><span class="stain-tag">human sebum (collar &amp; cuff grime)</span><span class="stain-tag">lipstick and oily cosmetic residues</span></p>
               <h4>Applications</h4>
               <p class="plain-list">Liquid detergents, detergent powders, laundry pods, collar &amp; cuff pre-spotters, heavy-duty fabric degreasers</p>
             </div>
@@ -1086,7 +1097,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="prod-body">
             <div class="prod-col">
               <h4>Target stains</h4>
-              <p class="plain-list">Rice &amp; pasta residues · porridge &amp; congee · mashed potatoes · thickened sauces &amp; gravies · infant starch cereals</p>
+              <p class="stain-tags"><span class="stain-tag">Rice &amp; pasta residues</span><span class="stain-tag">porridge &amp; congee</span><span class="stain-tag">mashed potatoes</span><span class="stain-tag">thickened sauces &amp; gravies</span><span class="stain-tag">infant starch cereals</span></p>
               <h4>Applications</h4>
               <p class="plain-list">Liquid detergents, detergent powders, laundry pods, pre-wash spot removers</p>
               <h4>Washing data</h4>
@@ -1149,7 +1160,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="prod-body">
             <div class="prod-col">
               <h4>Fabric care targets</h4>
-              <p class="plain-list">Surface pilling &amp; fuzz · fabric fading &amp; greying · fiber stiffness &amp; rigidity · trapped micro-particulate soils</p>
+              <p class="stain-tags"><span class="stain-tag">Surface pilling &amp; fuzz</span><span class="stain-tag">fabric fading &amp; greying</span><span class="stain-tag">fiber stiffness &amp; rigidity</span><span class="stain-tag">trapped micro-particulate soils</span></p>
               <h4>Applications</h4>
               <p class="plain-list">Cotton liquid detergents, color-care laundry pods, fabric conditioners, anti-pilling pre-wash treatments</p>
             </div>
@@ -1209,7 +1220,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
           <div class="prod-body">
             <div class="prod-col">
               <h4>Target stains</h4>
-              <p class="plain-list">Natural plant gums and colloidal thickeners (guar gum, locust bean gum) in ice cream · salad dressings · yogurt and cosmetic residues</p>
+              <p class="stain-tags"><span class="stain-tag">Natural plant gums and colloidal thickeners (guar gum, locust bean gum) in ice cream</span><span class="stain-tag">salad dressings</span><span class="stain-tag">yogurt and cosmetic residues</span></p>
               <h4>Applications</h4>
               <p class="plain-list">Premium liquid detergents, anti-greying laundry pods, deep-cleaning detergent powders, multi-action pre-wash spotters</p>
             </div>
@@ -1251,13 +1262,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
             </table>
           </div>
         </article>
-      </div>
-      <div class="prod-bar">
-        <div class="prod-dots" id="prodDots"></div>
-        <div class="prod-arrows">
-          <button type="button" class="prod-arrow" id="prodPrev" aria-label="Previous product">&#8592;</button>
-          <button type="button" class="prod-arrow" id="prodNext" aria-label="Next product">&#8594;</button>
-        </div>
       </div>
     </div>
     <div class="wrap">
